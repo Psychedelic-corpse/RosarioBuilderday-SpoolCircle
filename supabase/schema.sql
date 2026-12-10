@@ -72,6 +72,9 @@ for each row
 execute function public.set_spools_updated_at();
 
 -- RLS publico para demo de hackaton (sin login obligatorio)
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on public.spools, public.orders, public.settlements to anon, authenticated;
+
 alter table public.spools enable row level security;
 alter table public.orders enable row level security;
 alter table public.settlements enable row level security;
