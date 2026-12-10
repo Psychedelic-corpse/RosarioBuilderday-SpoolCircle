@@ -647,7 +647,7 @@ export function SpoolCircleApp({
   const makerNames = useMemo(() => MAKERS.map((m) => m.name), []);
 
   return (
-    <div className="min-h-screen bg-neutral-950 text-neutral-100 selection:bg-emerald-500/30">
+    <div className="industrial-grid min-h-screen bg-[#070809] text-neutral-100 selection:bg-emerald-500/30">
       {/* Sticky Top Bar */}
       <header className="sticky top-0 z-40 border-b border-neutral-800/80 bg-neutral-950/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
@@ -780,19 +780,19 @@ export function SpoolCircleApp({
         </div>
       )}
 
-      <main className="mx-auto max-w-7xl space-y-12 px-4 py-8 sm:px-6">
+      <main className="mx-auto max-w-7xl space-y-10 px-4 py-6 sm:px-6">
         {/* Hero Section */}
-        <section className="relative overflow-hidden rounded-2xl border border-neutral-800 bg-gradient-to-br from-neutral-900 via-neutral-950 to-emerald-950/30 p-6 sm:p-8">
+        <section className="corner-marks relative overflow-hidden rounded-md border border-neutral-700/70 bg-[#0B0C0D]/90 p-5 sm:p-6">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
             <div className="space-y-4 lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
+              <div className="hud-label inline-flex items-center gap-2 rounded-sm border border-emerald-500/40 bg-emerald-500/5 px-2.5 py-1 text-emerald-300">
                 <Zap className="h-3.5 w-3.5" />
                 Ecosistema Bambu Lab · Stock, Logistica y Clearing en Vivo
               </div>
-              <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              <h1 className="text-3xl font-extrabold leading-[1.05] tracking-tighter text-white sm:text-[2.6rem]">
                 No pierdas pedidos por falta de filamento ni impresoras ocupadas.
               </h1>
-              <p className="max-w-2xl text-sm leading-relaxed text-neutral-300 sm:text-base">
+              <p className="max-w-xl text-sm leading-relaxed text-neutral-400">
                 SpoolCircle conecta pequeños emprendimientos 3D con distintos
                 nichos (Decoracion A1, Miniaturas 0.2mm, Piezas Tecnicas X1C y
                 Flexibles P1S). Controla bobinas en tiempo real, delega ordenes
@@ -802,14 +802,14 @@ export function SpoolCircleApp({
               <div className="flex flex-wrap gap-3 pt-1">
                 <a
                   href="#order-router"
-                  className="inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-neutral-950 transition hover:bg-emerald-400"
+                  className="inline-flex items-center gap-2 rounded-sm bg-emerald-400 px-4 py-2.5 text-sm font-bold text-neutral-950 transition hover:bg-emerald-300"
                 >
                   <Send className="h-4 w-4" />
                   Delegar Orden Inteligente
                 </a>
                 <a
                   href="#clearing-ring"
-                  className="inline-flex items-center gap-2 rounded-lg border border-neutral-700 bg-neutral-900 px-4 py-2.5 text-sm font-semibold text-neutral-100 transition hover:border-emerald-500/50 hover:bg-neutral-800"
+                  className="inline-flex items-center gap-2 rounded-sm border border-neutral-600 bg-neutral-900 px-4 py-2.5 text-sm font-semibold text-neutral-100 transition hover:border-emerald-500/60 hover:bg-neutral-800"
                 >
                   <RefreshCw className="h-4 w-4 text-emerald-400" />
                   Ver Balance y Clearing
@@ -818,37 +818,37 @@ export function SpoolCircleApp({
             </div>
 
             {/* Live KPI Grid */}
-            <div className="grid grid-cols-2 gap-3 lg:col-span-5">
-              <div className="rounded-xl border border-neutral-800 bg-neutral-900/80 p-4">
+            <div className="grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-neutral-700/70 bg-neutral-700/70 lg:col-span-5">
+              <div className="bg-[#0B0C0D] p-4">
                 <p className="text-xs text-neutral-400">Stock en el circulo</p>
-                <p className="mt-1 text-2xl font-bold text-white">
+                <p className="num mt-1 text-3xl font-bold text-white">
                   {(totalGrams / 1000).toFixed(2)} kg
                 </p>
                 <p className="mt-1 text-[11px] text-neutral-400">
                   {spools.length} bobinas · {lowStockCount} en alerta
                 </p>
               </div>
-              <div className="rounded-xl border border-neutral-800 bg-neutral-900/80 p-4">
+              <div className="bg-[#0B0C0D] p-4">
                 <p className="text-xs text-neutral-400">En produccion ahora</p>
-                <p className="mt-1 text-2xl font-bold text-emerald-400">
+                <p className="num mt-1 text-3xl font-bold text-emerald-400">
                   {printingCount}
                 </p>
                 <p className="mt-1 text-[11px] text-neutral-400">
                   Impresoras Bambu Lab activas
                 </p>
               </div>
-              <div className="rounded-xl border border-neutral-800 bg-neutral-900/80 p-4">
+              <div className="bg-[#0B0C0D] p-4">
                 <p className="text-xs text-neutral-400">Ordenes activas</p>
-                <p className="mt-1 text-2xl font-bold text-white">
+                <p className="num mt-1 text-3xl font-bold text-white">
                   {activeOrders.length}
                 </p>
                 <p className="mt-1 text-[11px] text-neutral-400">
                   Derivadas entre nichos
                 </p>
               </div>
-              <div className="rounded-xl border border-emerald-500/40 bg-emerald-950/30 p-4">
+              <div className="bg-[#07211A] p-4">
                 <p className="text-xs text-emerald-300">Compensable ahora</p>
-                <p className="mt-1 text-2xl font-bold text-emerald-400">
+                <p className="num mt-1 text-3xl font-bold text-emerald-400">
                   {topCycle ? `${topCycle.totalGramsCancelled}g` : "0g"}
                 </p>
                 <p className="mt-1 text-[11px] text-emerald-200/80">
@@ -1000,7 +1000,11 @@ export function SpoolCircleApp({
               return (
                 <article
                   key={spool.id}
-                  className={`flex flex-col justify-between rounded-xl border p-4 transition ${
+                  style={{
+                    boxShadow: `inset 0 1px 0 ${spool.color_hex}55, 0 0 28px -14px ${spool.color_hex}`,
+                    borderTopColor: `${spool.color_hex}88`,
+                  }}
+                  className={`flex flex-col justify-between rounded-md border p-4 transition ${
                     isLow
                       ? "border-amber-500/40 bg-neutral-900/90"
                       : "border-neutral-800 bg-neutral-900/70 hover:border-neutral-700"
@@ -1100,7 +1104,7 @@ export function SpoolCircleApp({
 
         {/* Section 2: Smart Order Delegation & Logistics */}
         <section id="order-router" className="grid gap-6 lg:grid-cols-12">
-          <div className="rounded-2xl border border-neutral-800 bg-neutral-900/70 p-6 lg:col-span-5">
+          <div className="rounded-md border border-neutral-700/70 bg-[#0B0C0D]/90 p-6 lg:col-span-5">
             <div className="flex items-center gap-2 text-emerald-400">
               <Sparkles className="h-4 w-4" />
               <span className="text-xs font-semibold uppercase tracking-wider">
@@ -1239,7 +1243,7 @@ export function SpoolCircleApp({
           </div>
 
           {/* Orders Feed */}
-          <div className="rounded-2xl border border-neutral-800 bg-neutral-900/70 p-6 lg:col-span-7">
+          <div className="rounded-md border border-neutral-700/70 bg-[#0B0C0D]/90 p-6 lg:col-span-7">
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="text-xl font-bold text-white">
@@ -1343,7 +1347,7 @@ export function SpoolCircleApp({
         {/* Section 3: Cooperative Clearing & Multilateral Ring */}
         <section
           id="clearing-ring"
-          className="rounded-2xl border border-neutral-800 bg-neutral-900/70 p-6"
+          className="corner-marks rounded-md border border-neutral-700/70 bg-[#0B0C0D]/90 p-6"
         >
           <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
             <div className="space-y-4 lg:col-span-6">
@@ -1362,7 +1366,7 @@ export function SpoolCircleApp({
               </p>
 
               {topCycle ? (
-                <div className="rounded-xl border border-emerald-500/40 bg-emerald-950/30 p-4">
+                <div className="bg-[#07211A] p-4">
                   <p className="text-xs font-bold uppercase tracking-wider text-emerald-300">
                     Ciclo Detectado Listo para Compensar
                   </p>

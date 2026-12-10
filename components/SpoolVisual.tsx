@@ -10,9 +10,10 @@ interface SpoolIconProps {
 
 export function SpoolReelSvg({ colorHex, percent, isPrinting }: SpoolIconProps) {
   const clamped = Math.max(0, Math.min(100, percent));
-  const radius = 22;
+  const radius = 21;
   const circumference = 2 * Math.PI * radius;
   const dashOffset = circumference * (1 - clamped / 100);
+  const spokes = [0, 60, 120, 180, 240, 300];
 
   return (
     <div className="relative flex h-16 w-16 shrink-0 items-center justify-center">
@@ -21,29 +22,30 @@ export function SpoolReelSvg({ colorHex, percent, isPrinting }: SpoolIconProps) 
         className={`h-16 w-16 ${isPrinting ? "animate-[spin_6s_linear_infinite]" : ""}`}
         aria-hidden="true"
       >
-        <circle
-          cx="32"
-          cy="32"
-          r="29"
-          fill="#171717"
-          stroke="#2E2E2E"
-          strokeWidth="2"
-        />
-        <circle
-          cx="32"
-          cy="32"
-          r={radius}
-          fill="none"
-          stroke="#262626"
-          strokeWidth="10"
-        />
+        <circle cx="32" cy="32" r="30" fill="#0E0F10" stroke="#3A3D40" strokeWidth="1.5" />
+        <circle cx="32" cy="32" r="27.5" fill="none" stroke="#1F2224" strokeWidth="1" />
+        {Array.from({ length: 24 }).map((_, i) => {
+          const a = (i * 15 * Math.PI) / 180;
+          return (
+            <line
+              key={i}
+              x1={32 + 28.5 * Math.cos(a)}
+              y1={32 + 28.5 * Math.sin(a)}
+              x2={32 + 30 * Math.cos(a)}
+              y2={32 + 30 * Math.sin(a)}
+              stroke="#4B5054"
+              strokeWidth="0.8"
+            />
+          );
+        })}
+        <circle cx="32" cy="32" r={radius} fill="none" stroke="#1A1C1E" strokeWidth="11" />
         <circle
           cx="32"
           cy="32"
           r={radius}
           fill="none"
           stroke={colorHex}
-          strokeWidth="10"
+          strokeWidth="11"
           strokeDasharray={circumference}
           strokeDashoffset={dashOffset}
           strokeLinecap="butt"
@@ -52,16 +54,29 @@ export function SpoolReelSvg({ colorHex, percent, isPrinting }: SpoolIconProps) 
         <circle
           cx="32"
           cy="32"
-          r="12"
-          fill="#0A0A0A"
-          stroke="#404040"
-          strokeWidth="2"
+          r={radius}
+          fill="none"
+          stroke="#FFFFFF"
+          strokeOpacity="0.18"
+          strokeWidth="1"
+          strokeDasharray="2 5"
+          transform="rotate(-90 32 32)"
         />
-        <circle cx="32" cy="32" r="4" fill="#262626" />
-        <line x1="32" y1="20" x2="32" y2="25" stroke="#525252" strokeWidth="1.5" />
-        <line x1="32" y1="39" x2="32" y2="44" stroke="#525252" strokeWidth="1.5" />
-        <line x1="20" y1="32" x2="25" y2="32" stroke="#525252" strokeWidth="1.5" />
-        <line x1="39" y1="32" x2="44" y2="32" stroke="#525252" strokeWidth="1.5" />
+        <circle cx="32" cy="32" r="14" fill="#0A0B0C" stroke="#4B5054" strokeWidth="1.2" />
+        {spokes.map((deg) => (
+          <line
+            key={deg}
+            x1="32"
+            y1="19.5"
+            x2="32"
+            y2="24"
+            stroke="#6B7075"
+            strokeWidth="1.5"
+            transform={`rotate(${deg} 32 32)`}
+          />
+        ))}
+        <circle cx="32" cy="32" r="5" fill="#16181A" stroke="#6B7075" strokeWidth="1" />
+        <circle cx="32" cy="32" r="1.6" fill="#9AA0A6" />
       </svg>
     </div>
   );
@@ -79,11 +94,11 @@ export function CycleGraphSvg({
   highlightedCycle,
 }: CycleGraphProps) {
   const width = 460;
-  const height = 280;
+  const height = 300;
   const cx = width / 2;
   const cy = height / 2;
-  const rx = 152;
-  const ry = 92;
+  const rx = 160;
+  const ry = 100;
 
   const positions = new Map<string, { x: number; y: number }>();
   makers.forEach((maker, idx) => {
@@ -141,17 +156,50 @@ export function CycleGraphSvg({
         >
           <path d="M 0 1 L 10 5 L 0 9 z" fill="#737373" />
         </marker>
+        <radialGradient id="radar-fade" cx="0" cy="0" r="1">
+          <stop offset="0%" stopColor="#3ECF8E" stopOpacity="0.22" />
+          <stop offset="100%" stopColor="#3ECF8E" stopOpacity="0" />
+        </radialGradient>
       </defs>
 
-      <circle
-        cx={cx}
-        cy={cy}
-        r="118"
-        fill="none"
-        stroke="#262626"
-        strokeDasharray="4 6"
-        strokeWidth="1"
-      />
+      {/* Radar: anillos concentricos, ejes y marcas de grados */}
+      {[40, 80, 120, 160].map((r, i) => (
+        <circle
+          key={r}
+          cx={cx}
+          cy={cy}
+          r={r}
+          fill="none"
+          stroke={i === 3 ? "#3A3D40" : "#202325"}
+          strokeWidth="1"
+          strokeDasharray={i === 3 ? undefined : "2 5"}
+        />
+      ))}
+      <line x1={cx - 175} y1={cy} x2={cx + 175} y2={cy} stroke="#202325" strokeWidth="1" />
+      <line x1={cx} y1={cy - 140} x2={cx} y2={cy + 140} stroke="#202325" strokeWidth="1" />
+      {Array.from({ length: 36 }).map((_, i) => {
+        const a = (i * 10 * Math.PI) / 180;
+        const long = i % 3 === 0;
+        return (
+          <line
+            key={i}
+            x1={cx + 160 * Math.cos(a)}
+            y1={cy + 160 * Math.sin(a)}
+            x2={cx + (long ? 168 : 164) * Math.cos(a)}
+            y2={cy + (long ? 168 : 164) * Math.sin(a)}
+            stroke="#4B5054"
+            strokeWidth={long ? 1 : 0.6}
+          />
+        );
+      })}
+      <g className="radar-sweep">
+        <path
+          d={`M ${cx} ${cy} L ${cx + 160} ${cy} A 160 160 0 0 0 ${cx + 160 * Math.cos(-0.6)} ${cy + 160 * Math.sin(-0.6)} Z`}
+          fill="url(#radar-fade)"
+        />
+        <line x1={cx} y1={cy} x2={cx + 160} y2={cy} stroke="#3ECF8E" strokeOpacity="0.6" strokeWidth="1" />
+      </g>
+      <circle cx={cx} cy={cy} r="2.5" fill="#3ECF8E" />
 
       {edges.map((edge) => {
         const from = positions.get(edge.from);
@@ -165,8 +213,8 @@ export function CycleGraphSvg({
         const ux = dx / dist;
         const uy = dy / dist;
 
-        const padStart = 38;
-        const padEnd = 42;
+        const padStart = 40;
+        const padEnd = 44;
         const x1 = from.x + ux * padStart;
         const y1 = from.y + uy * padStart;
         const x2 = to.x - ux * padEnd;
@@ -180,26 +228,28 @@ export function CycleGraphSvg({
             <path
               d={`M ${x1} ${y1} Q ${mx} ${my} ${x2} ${y2}`}
               fill="none"
-              stroke={isCycle ? "#3ECF8E" : "#525252"}
-              strokeWidth={isCycle ? 2.5 : 1.5}
+              stroke={isCycle ? "#3ECF8E" : "#5A5F63"}
+              strokeWidth={isCycle ? 2 : 1.2}
+              className={isCycle ? "edge-flow" : undefined}
               markerEnd={isCycle ? "url(#arrow-emerald)" : "url(#arrow-muted)"}
             />
             <rect
               x={mx - 22}
-              y={my - 10}
+              y={my - 9}
               width="44"
-              height="20"
-              rx="6"
-              fill={isCycle ? "#052E1C" : "#171717"}
-              stroke={isCycle ? "#3ECF8E" : "#404040"}
+              height="18"
+              rx="2"
+              fill={isCycle ? "#06281A" : "#0E0F10"}
+              stroke={isCycle ? "#3ECF8E" : "#3A3D40"}
               strokeWidth="1"
             />
             <text
               x={mx}
-              y={my + 4}
+              y={my + 3.5}
               textAnchor="middle"
               fontSize="10"
               fontWeight="600"
+              fontFamily="ui-monospace, Menlo, monospace"
               fill={isCycle ? "#6EE7B7" : "#D4D4D4"}
             >
               {edge.grams}g
@@ -212,22 +262,27 @@ export function CycleGraphSvg({
         const pos = positions.get(maker);
         if (!pos) return null;
         const inCycle = highlightedCycle?.participants.includes(maker) ?? false;
+        const accent = inCycle ? "#3ECF8E" : "#4B5054";
 
         return (
           <g key={maker}>
             <rect
-              x={pos.x - 52}
-              y={pos.y - 24}
-              width="104"
-              height="48"
-              rx="10"
-              fill={inCycle ? "#0B291D" : "#141414"}
-              stroke={inCycle ? "#3ECF8E" : "#333333"}
-              strokeWidth={inCycle ? 2 : 1.2}
+              x={pos.x - 54}
+              y={pos.y - 25}
+              width="108"
+              height="50"
+              rx="3"
+              fill={inCycle ? "#08241A" : "#0E0F10"}
+              stroke={inCycle ? "#3ECF8E" : "#34383B"}
+              strokeWidth={inCycle ? 1.5 : 1}
             />
+            {/* Marcas de esquina tecnicas */}
+            <path d={`M ${pos.x - 54} ${pos.y - 17} V ${pos.y - 25} H ${pos.x - 46}`} fill="none" stroke={accent} strokeWidth="1.5" />
+            <path d={`M ${pos.x + 54} ${pos.y + 17} V ${pos.y + 25} H ${pos.x + 46}`} fill="none" stroke={accent} strokeWidth="1.5" />
+            <circle cx={pos.x - 44} cy={pos.y - 15} r="2" fill={accent} />
             <text
               x={pos.x}
-              y={pos.y - 3}
+              y={pos.y - 2}
               textAnchor="middle"
               fontSize="12"
               fontWeight="700"
@@ -237,12 +292,14 @@ export function CycleGraphSvg({
             </text>
             <text
               x={pos.x}
-              y={pos.y + 13}
+              y={pos.y + 14}
               textAnchor="middle"
-              fontSize="9.5"
-              fill={inCycle ? "#6EE7B7" : "#A3A3A3"}
+              fontSize="9"
+              letterSpacing="0.6"
+              fontFamily="ui-monospace, Menlo, monospace"
+              fill={inCycle ? "#6EE7B7" : "#8A9096"}
             >
-              {studioLabel(maker)}
+              {studioLabel(maker).toUpperCase()}
             </text>
           </g>
         );

@@ -1,1 +1,86 @@
 @import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --grid-line: rgba(255, 255, 255, 0.035);
+  --grid-line-strong: rgba(62, 207, 142, 0.06);
+}
+
+html,
+body {
+  background-color: #070809;
+  font-feature-settings: "tnum" 1, "ss01" 1;
+}
+
+/* Grilla de ingenieria: fondo tecnico fijo, sin gradientes decorativos. */
+.industrial-grid {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(var(--grid-line-strong) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line-strong) 1px, transparent 1px);
+  background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+  background-attachment: fixed;
+}
+
+/* Marcas de esquina estilo plano tecnico. */
+.corner-marks {
+  position: relative;
+}
+.corner-marks::before,
+.corner-marks::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: rgba(62, 207, 142, 0.7);
+  border-style: solid;
+  pointer-events: none;
+}
+.corner-marks::before {
+  top: -1px;
+  left: -1px;
+  border-width: 1px 0 0 1px;
+}
+.corner-marks::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 1px 1px 0;
+}
+
+.hud-label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+@keyframes radar-sweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.radar-sweep {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: radar-sweep 8s linear infinite;
+}
+
+@keyframes edge-flow {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+.edge-flow {
+  stroke-dasharray: 6 4;
+  animation: edge-flow 0.8s linear infinite;
+}
